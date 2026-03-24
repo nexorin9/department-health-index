@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "department-health-index"
+version = "1.0.0"
+description = "科室大盘指数可视化系统 - 将科室运营指标加权综合为健康指数，用技术分析方法检测科室状态异动"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Hospital Analytics Team"}
+]
+keywords = ["hospital", "department", "health-index", "medical", "kpi", "analytics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+    "pandas>=1.5.0",
+    "matplotlib>=3.5.0",
+    "click>=8.0.0",
+    "numpy>=1.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+]
+
+[project.scripts]
+dept-health-index = "main:cli"
+
+[project.urls]
+Homepage = "https://github.com/hospital-analytics/department-health-index"
+Repository = "https://github.com/hospital-analytics/department-health-index"

@@ -1,0 +1,85 @@
+{
+  "weights": {
+    "bed_turnover": 0.2,
+    "outpatient_vol": 0.15,
+    "complaint_rate": 0.2,
+    "hai_rate": 0.25,
+    "avg_cost": 0.1,
+    "nurse_staffing": 0.1
+  },
+  "weight_sum": 1.0,
+  "description": "科室健康指数权重配置 - hai_rate和complaint_rate权重最高，因直接反映安全和患者体验",
+  "thresholds": {
+    "bed_turnover": {
+      "name": "床位周转率",
+      "type": "positive",
+      "unit": "次",
+      "warning": 0.55,
+      "critical": 0.45,
+      "description": "床位周转率越高越好，低于警告值表明周转效率下降"
+    },
+    "outpatient_vol": {
+      "name": "门诊量",
+      "type": "positive",
+      "unit": "人次",
+      "warning_drop_rate": 0.3,
+      "critical_drop_rate": 0.5,
+      "description": "门诊量突降超过30%告警，超过50%危险"
+    },
+    "complaint_rate": {
+      "name": "投诉率",
+      "type": "negative",
+      "unit": "%",
+      "warning": 0.05,
+      "critical": 0.1,
+      "description": "投诉率越低越好，超过5%告警，超过10%危险"
+    },
+    "hai_rate": {
+      "name": "院内感染率",
+      "type": "negative",
+      "unit": "%",
+      "warning": 0.05,
+      "critical": 0.1,
+      "description": "院内感染率越低越好，超过5%告警，超过10%危险"
+    },
+    "avg_cost": {
+      "name": "均次费用",
+      "type": "negative",
+      "unit": "元",
+      "warning_ratio": 1.5,
+      "critical_ratio": 2.0,
+      "description": "均次费用越低越好，超过科室均值50%告警，超过100%危险"
+    },
+    "nurse_staffing": {
+      "name": "护士配比",
+      "type": "positive",
+      "unit": "比",
+      "warning": 0.75,
+      "critical": 0.65,
+      "description": "护士配比越高越好，低于0.75告警，低于0.65危险"
+    }
+  },
+  "anomaly_detection": {
+    "index_jump": {
+      "name": "指数突变",
+      "std_threshold": 2.0,
+      "description": "单日健康指数变化超过2倍标准差视为异常"
+    },
+    "consecutive_drop": {
+      "name": "连续下跌",
+      "days": 3,
+      "description": "连续3天指数下降视为异常"
+    },
+    "sustained_low": {
+      "name": "持续低迷",
+      "days": 5,
+      "std_threshold": 1.0,
+      "description": "指数低于全院均值1倍标准差以下超过5天"
+    }
+  },
+  "moving_average": {
+    "short_window": 5,
+    "long_window": 20,
+    "description": "短期均线5日，长期均线20日"
+  }
+}
